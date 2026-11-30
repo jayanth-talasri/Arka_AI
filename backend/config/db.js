@@ -1,3 +1,4 @@
+
 const { Pool } = require("pg");
 require("dotenv").config();
 
@@ -7,15 +8,17 @@ const pool = new Pool({
     database: process.env.DB_DATABASE,
     password: process.env.DB_PASSWORD,
     port: Number(process.env.DB_PORT),
-    options: "-c search_path=public",
+    ssl: {
+        rejectUnauthorized: true
+    }
 });
 
 pool.on("connect", () => {
-    console.log("✅ PostgreSQL connected");
+    console.log("PostgreSQL connected successfully");
 });
 
 pool.on("error", (error) => {
-    console.error("❌ PostgreSQL pool error:", error);
+    console.error("PostgreSQL pool error:", error.message);
 });
 
 module.exports = pool;
