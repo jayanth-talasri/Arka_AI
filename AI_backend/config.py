@@ -9,8 +9,8 @@ print("AI_API_KEY EXISTS:", bool(os.getenv("AI_API_KEY")))
 print("AI_API_KEY LENGTH:", len(os.getenv("AI_API_KEY", "")))
 print("================================")
 
-HOST = os.getenv("HOST")
-PORT = int(os.getenv("PORT"))
+HOST = os.getenv("HOST", "0.0.0.0")
+PORT = int(os.getenv("PORT", "10000"))
 
 TITLE = os.getenv("TITLE")
 VERSION = os.getenv("VERSION")

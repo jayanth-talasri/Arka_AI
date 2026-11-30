@@ -4,12 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from routes.nasa import router as nasa_router
 from routes.predict import router as predict_router
 
-from services.nasa_service import get_nasa_weather
-from services.preprocessing import nasa_json_to_dataframe
-from services.feature_engineering import (
-    prepare_features,
-    create_sequences,
-)
+
 
 from routes.forecast import router as forecast_router
 from routes.analytics import router as analytics_router

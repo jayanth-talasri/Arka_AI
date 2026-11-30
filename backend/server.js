@@ -31,12 +31,15 @@ const app = express();
 // MIDDLEWARE
 // ==========================================
 
-app.use(
-    cors({
-        origin: "http://localhost:5173",
-        credentials: true
-    })
-);
+const allowedOrigins = (
+    process.env.FRONTEND_URL || "http://localhost:5173"
+)
+    .split(",")
+    .map(origin => origin.trim());
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true
+}));
 
 // IMPORTANT
 app.use(express.json());
