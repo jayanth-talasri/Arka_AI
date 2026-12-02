@@ -1,33 +1,46 @@
 
+import { Menu } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
-const Topbar = () => {
+const Topbar = ({ onMenuClick }) => {
   const { user } = useAuth();
 
   const displayName = user?.name || "User";
   const initial = displayName.trim().charAt(0).toUpperCase() || "U";
 
   return (
-    <div className="bg-white shadow rounded-xl px-6 py-4 flex justify-between items-center mb-6">
+    <header className="mb-4 flex min-w-0 items-center justify-between gap-3 rounded-xl bg-white px-3 py-3 shadow sm:mb-6 sm:px-6 sm:py-4">
+      <div className="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open navigation menu"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400 lg:hidden"
+        >
+          <Menu size={24} />
+        </button>
 
-      <h1 className="text-2xl font-bold">
-        Welcome, {displayName} 👋
-      </h1>
+        <h1 className="truncate text-lg font-bold text-slate-900 sm:text-2xl">
+          Welcome, {displayName} 👋
+        </h1>
+      </div>
 
-      <div className="flex items-center gap-4">
-
+      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
         <input
-          type="text"
+          type="search"
           placeholder="Search..."
-          className="border px-4 py-2 rounded-lg"
+          aria-label="Search"
+          className="hidden w-40 rounded-lg border px-3 py-2 text-sm outline-none focus:border-amber-500 md:block lg:w-56"
         />
 
-        <div className="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold">
+        <div
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-white sm:h-10 sm:w-10"
+          title={displayName}
+        >
           {initial}
         </div>
-
       </div>
-    </div>
+    </header>
   );
 };
 
