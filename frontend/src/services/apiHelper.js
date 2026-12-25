@@ -93,10 +93,29 @@ export const calculateGrowth = (current, previous) => {
   return ((currentValue - previousValue) / Math.abs(previousValue)) * 100;
 };
 
-export const getErrorMessage = (error, fallback = "Something went wrong.") => (
-  error?.response?.data?.message ||
-  error?.response?.data?.error?.message ||
-  error?.response?.data?.detail ||
-  error?.message ||
-  fallback
-);
+
+export const getErrorMessage = (error, fallback = "Something went wrong.") => {
+  if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+    return "The server is taking too long to respond. Please try again.";
+  }
+
+  if (!error.response && error.request) {
+    return "Unable to connect to the server. Please check your internet connection and try again.";
+  }
+
+  if (error.response?.status === 503) {
+    return "The service is temporarily unavailable. Please try again later.";
+  }
+
+  if (error.response?.status >= 500) {
+    return "Something went wrong on the server. Please try again later.";
+  }
+
+  return (
+    error?.response?.data?.message ||
+    error?.response?.data?.error?.message ||
+    error?.response?.data?.detail ||
+    error?.message ||
+    fallback
+  );
+};

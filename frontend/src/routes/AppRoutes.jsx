@@ -28,6 +28,8 @@ function AppRoutes() {
       <Route path="/weather" element={<ProtectedRoute><WeatherPage /></ProtectedRoute>} />
       <Route path="/history" element={<ProtectedRoute><HistoryPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+      
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
